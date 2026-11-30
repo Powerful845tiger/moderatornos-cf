@@ -297,3 +297,9 @@ body { font-variant-numeric: tabular-nums; }
   [data-slot='tabs-list'] { height: auto; }
   .site-footer nav a { display: inline-flex; align-items: center; padding-inline: 0.5rem; }
 }
+
+/* Radix sets this as an inline style, which the CSP blocks. */
+[data-slot='tabs-list'],
+[data-slot='toggle-group'] {
+  outline: none;
+}

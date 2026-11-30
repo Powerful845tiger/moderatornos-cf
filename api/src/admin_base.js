@@ -1,8 +1,12 @@
 import { PAGE, APP_JS } from './adminui.js';
 import { imageOrigin, siteUrl } from './config.js';
 
-export const uiCsp = () =>
-  "default-src 'none'; script-src 'self' https://challenges.cloudflare.com; worker-src 'none'; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' blob: " +
+// Pages carry one style block and the editor adds one style tag. Both get this request's nonce,
+// so no inline style is allowed otherwise.
+export const uiCsp = (nonce) =>
+  "default-src 'none'; script-src 'self' https://challenges.cloudflare.com; worker-src 'none'; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com; style-src " +
+  (nonce ? `'nonce-${nonce}'` : "'none'") +
+  "; connect-src 'self'; img-src 'self' blob: " +
   imageOrigin() +
   "; font-src 'self' " +
   siteUrl() +
@@ -26,8 +30,16 @@ export const onSite = (c) => {
   const h = new URL(c.req.url).hostname;
   return h === siteHost() || h.endsWith('.' + siteHost());
 };
-export const UI = (body, type) =>
-  new Response(body, { headers: { 'content-type': type, 'content-security-policy': uiCsp(), ...SEC } });
+export const UI = (body, type) => {
+  let nonce;
+  if (type.startsWith('text/html')) {
+    nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
+    body = body
+      .replace('<style>', `<style nonce="${nonce}">`)
+      .replace('</head>', `<meta name="csp-nonce" content="${nonce}"></head>`);
+  }
+  return new Response(body, { headers: { 'content-type': type, 'content-security-policy': uiCsp(nonce), ...SEC } });
+};
 export const J = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', ...SEC, ...headers } });
 export const now = () => Math.floor(Date.now() / 1000);

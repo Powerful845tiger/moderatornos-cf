@@ -3,7 +3,17 @@ import type { Person } from '#/lib/people'
 import { Avatar, AvatarFallback, AvatarImage } from '#/components/ui/avatar'
 import { cn } from '#/lib/utils'
 
-const TINTS = ['#2f6b4f', '#7a5c2e', '#8a3b2e', '#3f5f73', '#5f6b2c', '#6b4a5a', '#44505a', '#8a6a1f']
+// Full class names so Tailwind finds them; avatars carry no inline style.
+const TINTS = [
+  'bg-[#2f6b4f]',
+  'bg-[#7a5c2e]',
+  'bg-[#8a3b2e]',
+  'bg-[#3f5f73]',
+  'bg-[#5f6b2c]',
+  'bg-[#6b4a5a]',
+  'bg-[#44505a]',
+  'bg-[#8a6a1f]',
+]
 
 // Array.from keeps multi-unit characters whole.
 function initials(name: string) {
@@ -73,7 +83,7 @@ export function PersonAvatar({ person, className }: { person: Person; className?
       {person.avatar_url && !isAnimated(person.avatar_url) && (
         <AvatarImage src={person.avatar_url} alt="" className="object-cover" />
       )}
-      <AvatarFallback className="font-bold text-white" style={{ backgroundColor: TINTS[person.id % TINTS.length] }}>
+      <AvatarFallback className={cn('font-bold text-white', TINTS[person.id % TINTS.length])}>
         {initials(person.display_name)}
       </AvatarFallback>
     </Avatar>

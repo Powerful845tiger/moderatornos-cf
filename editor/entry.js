@@ -24,6 +24,8 @@ function create(root, opts = {}) {
   let sourceMode = false;
   const editor = new Editor({
     element: area,
+    // The page's CSP only runs styles that carry its nonce, and the editor adds one style tag.
+    injectNonce: document.querySelector('meta[name="csp-nonce"]')?.content,
     extensions: [
       StarterKit.configure({
         link: {
