@@ -93,7 +93,7 @@ function create(root, opts = {}) {
       note.remove();
     }
   }
-  const { btns, B, sep, c } = makeButtons({ bar, editor });
+  const { btns, B, sep, c } = makeButtons({ bar, editor, uploadImage, insertImage });
   const tbl = tableTools({ bar }, c);
   const imgt = imageTools({ bar, editor }, c);
   sep();

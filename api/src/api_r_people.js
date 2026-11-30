@@ -1,4 +1,4 @@
-import { json, notFound, q } from './api_db.js';
+import { BASE_HEADERS, json, notFound, q } from './api_db.js';
 import { invalid, paginate, validate } from './api_validate.js';
 import { PERSON_COLS, allPeople, categoriesFor, matchPeople, nameOf, personJson } from './api_people.js';
 

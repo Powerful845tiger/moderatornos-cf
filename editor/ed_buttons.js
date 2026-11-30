@@ -2,7 +2,7 @@
 import { nm, askBox, noteBox, ytId } from './ed_util.js';
 import { mk } from './ed_util.js';
 
-export function makeButtons({ bar, editor }) {
+export function makeButtons({ bar, editor, uploadImage, insertImage }) {
   const btns = [];
   const B = (text, title, run, active, extra = {}) => {
     const b = mk(
